@@ -154,6 +154,7 @@ input,textarea,select{font:inherit}
 <input type="hidden" name="_subject" value="New partnership inquiry (tayashi.com)">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <button type="submit" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 4px; background: #1E2A3A; color: #FFFFFF; font-weight: 500; cursor: pointer">Send inquiry</button>
+<p data-form-status role="status" aria-live="polite" style="margin: 0; font-size: 14px; color: #5E5A50"></p>
 </div>
 </form>
 </section>
@@ -166,5 +167,8 @@ input,textarea,select{font:inherit}
 </footer>
 
 </div>
+<script>
+(function(){var f=document.querySelector('form[action^="https://formspree.io/"]');if(!f||!window.fetch||!window.FormData)return;var s=f.querySelector('[data-form-status]'),b=f.querySelector('button[type="submit"]');f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;s.style.color='#5E5A50';s.textContent="Sending…";fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);f.reset();s.style.color='#1E2A3A';s.textContent="Thank you. We will reply within 2 business days.";}).catch(function(){s.style.color='#B42318';s.textContent="Sorry, your message could not be sent. Please try again in a moment.";}).then(function(){b.disabled=false;});});})();
+</script>
 </body>
 </html>
